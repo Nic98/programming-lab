@@ -8,6 +8,7 @@
 |---|---|---|
 | IGCSE | [Computer Science 0478 syllabus for 2026, 2027 and 2028](https://www.cambridgeinternational.org/Images/697167-2026-2028-syllabus.pdf)，版本6，2026年9月发布 | 第28页编程范围；第35–48页伪代码；第54页版本变更 |
 | 9618 | [Pseudocode Guide for Teachers for 2027, 2028 and 2029](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf)，版本1 | 第5–25页中与本应用相关的语法；更后章节另含 A Level 内容 |
+| AS 试卷附页 | [9618/21 May/June 2024 Insert](https://www.cambridgeinternational.org/Images/673618-june-2024-insert-paper-21.pdf#page=2) | 第2–4页共列出20个函数，2026 年夏季 9618/21 附页也列出相同的20个函数 |
 | 旧年度对照 | [9618 Pseudocode Guide for Teachers for exams in 2026](https://www.cambridgeinternational.org/Images/697401-2026-pseudocode-guide-for-teachers.pdf) | 年份另行列出，不用它替代本应用当前9618依据 |
 
 以下页码均为文件印刷页码，不是阅读器显示的 PDF 页序。IGCSE 第49页是考试指令词（Command words），不是新增伪代码语法。9618 指南涵盖整个 AS & A Level；“指南列出”不表示每项都属于 AS Paper 2 的考试范围。本文中的“AS 模式”指本应用已有的9618学习模式。
@@ -22,15 +23,15 @@
 | 基本类型 | `INTEGER REAL CHAR STRING BOOLEAN`（第36页） | 还列出 `DATE`（第7页） | IGCSE 保留五种基本类型；DATE 和记录等使用 AS 模式 |
 | 一、二维数组 | 显式上下界；一般用下界1，不代表只能从1开始（第38–39页） | 同样显式边界，一般用下界1（第10–11页） | 保留声明边界；严格检查下标，不把所有数组强制改成0起始或1起始 |
 | 整数除法 | 附录给出 `DIV(A, B)`、`MOD(A, B)`，参数为整数；DIV 丢弃小数部分（第40页） | 作为中缀算术运算符列出 `DIV`、`MOD`（第15页） | IGCSE 教学范例优先函数形式；保留中缀兼容，不声称函数形式是所有考试答案的唯一合法写法 |
-| 乘方 | 明列 `^`（第39页） | 算术列表未列出 `^`（第15页） | `^` 属于本应用 IGCSE 模式；复杂幂表达式建议加括号 |
-| 字符串长度与子串 | `LENGTH(S)`、`SUBSTRING(S, Start, Length)`；Start、Length 为正整数，一般以1表示首字符（第41页） | `LENGTH(S)`、`MID(S, Start, Length)`、`RIGHT(S, Count)`（第16–17页） | IGCSE 使用 SUBSTRING；AS 使用 MID/RIGHT；第三参数是长度，不是结束位置 |
-| 大小写转换 | `UCASE`、`LCASE` 接受 STRING 或 CHAR，整字符串全部转换（第41页） | 给出的签名只接受 CHAR 并返回 CHAR（第17页） | 不把 AS 的单字符限制套到 IGCSE；IGCSE 保留输入的 STRING/CHAR 类型 |
+| 乘方 | 明列 `^`（第39页） | 算术列表未列出 `^`（第15页） | 两种伪代码模式均支持 `^`，AS 中标为教学扩展。复杂表达式建议加括号 |
+| 字符串长度与子串 | `LENGTH(S)`、`SUBSTRING(S, Start, Length)`；Start、Length 为正整数，一般以1表示首字符（第41页） | `LENGTH(S)`、`MID(S, Start, Length)`、`RIGHT(S, Count)`（第16–17页） | IGCSE 使用 SUBSTRING，AS 使用 MID/RIGHT。`LEFT(Text, Count)` 列于 AS 试卷附页，在 IGCSE 中作为教学扩展提供 |
+| 大小写转换 | `UCASE`、`LCASE` 接受 STRING 或 CHAR，整字符串全部转换（第41页） | 给出的签名只接受 CHAR 并返回 CHAR（第17页） | IGCSE 的 UCASE/LCASE 与 AS 试卷附页的 TO_UPPER/TO_LOWER 均保留输入的 STRING 或 CHAR 类型。AS 的 UCASE/LCASE 仅处理 CHAR |
 | 连接与输出 | `OUTPUT` 可以用逗号输出多项；字符串例程列表未给出连接运算符（第39、41页） | 明列 `&` 连接字符串；OUTPUT 同样支持逗号（第15、17页） | IGCSE 范例用 `OUTPUT "Hello, ", Name`；本模式不接受 `&`，这是编辑器范围选择，不是对所有考题评分的判断 |
-| 数值例程 | `ROUND(RealValue, Places)`；Places 为 INTEGER；`RANDOM()` 返回含0和1的实数（第41页） | `INT(Real)` 取整数部分；`RAND(Integer)` 返回从0开始、不含上界的实数（第17页） | 分离两组函数，不把 RANDOM 简单当成上界排除的 RAND(1) |
+| 数值例程 | `ROUND(RealValue, Places)`；Places 为 INTEGER；`RANDOM()` 返回含0和1的实数（第41页） | `INT(Real)` 取整数部分；`RAND(Integer)` 返回从0开始、不含上界的实数（第17页） | 两种模式都支持 ROUND，AS 中标为教学扩展。RANDOM() 包含上限，RAND(1) 不包含上限 |
 | WHILE | `WHILE Condition DO … ENDWHILE`（第45页） | `WHILE Condition … ENDWHILE`（第21页） | IGCSE 要求 DO；AS 保留原语法 |
 | 其他控制结构 | IF/THEN/ELSE、CASE、FOR/NEXT、REPEAT/UNTIL；FOR 包含终值，STEP 可负（第42–45页） | 基本相同（第18–21页） | 两套模式共用控制结构语义；IGCSE `OTHERWISE Statement` 可不写冒号，也容许兼容冒号 |
 | 无参数子程序 | 定义 `PROCEDURE Name`；调用 `CALL Name`；无参函数定义 `FUNCTION Name RETURNS Type`（第46–47页） | 无参数定义和调用示例使用括号（第22–23页） | IGCSE 支持官方无括号写法；也容许空括号。函数调用仍是表达式，不能加 CALL |
-| 参数传递 | 定义参数类型并传入值；没有在此附录引入 BYVAL/BYREF 关键字（第46–48页） | 默认按值；过程可显式 BYVAL/BYREF（第22、24页） | IGCSE 参数在编辑器中按值传递；显式 BYVAL/BYREF 留在 AS 模式 |
+| 参数传递 | 定义参数类型并传入值；没有在此附录引入 BYVAL/BYREF 关键字（第46–48页） | 默认按值；过程可显式 BYVAL/BYREF；函数参数不应按引用传递（第22、24页） | IGCSE 参数在编辑器中按值传递；AS 保留默认 BYVAL，并额外支持 FUNCTION BYREF，明确标为教学扩展 |
 | 文件处理 | READ、WRITE、OPENFILE、READFILE、WRITEFILE、CLOSEFILE（第48页） | 文本文件另有 APPEND 和 EOF；随机文件在后续章节（第25–27页） | IGCSE 模式支持 READ/WRITE；EOF 单独标为教学扩展；APPEND 留在 AS。两套编辑器都使用虚拟文本行，而非访问电脑任意文件 |
 
 9618 第16页还明确说明：考试会提供所用的伪代码字符串操作函数。不同试题给出的具体定义仍需优先阅读，不能用本表替代题目条件。
@@ -46,7 +47,7 @@
 以下条目是实现约定，不应写成 Cambridge 保证的边界行为。
 
 - **负数 DIV/MOD：**DIV 向零截断；MOD 的非零余数与被除数同号。例如 `DIV(-7, 3) = -2`，`MOD(-7, 3) = -1`。零除数报告错误。课堂主例用正整数。
-- **ROUND：**返回 REAL；整数参数可安全扩大为 REAL。恰好位于一半时远离零舍入；允许负小数位以舍入到十位、百位等。第41页未具体规定平局策略或负位数语义。浮点数仍受有限精度影响，不应据此训练与题目无关的极端二进制舍入技巧。
+- **ROUND** 在 IGCSE 中为指南函数，在 AS 中为教学扩展。两种模式均返回 REAL，整数参数可安全扩大为 REAL。恰好位于一半时远离零舍入，允许负小数位以舍入到十位、百位等。第41页未具体规定平局策略或负位数语义。浮点数仍受有限精度影响，不应据此训练与题目无关的极端二进制舍入技巧。
 - **幂：**`^` 从右结合、优先于一元负号；显式括号更清楚。INTEGER 底数配合静态可确定的非负 INTEGER 指数返回 INTEGER；其他数值幂返回 REAL。数值无效或越界会报告错误。该返回类型策略及复杂优先级细节是编辑器约定。
 - **RANDOM：**使用包含0和1的均匀32位离散网格模拟随机 REAL。随机结果不应使用某一个固定样本作为课堂预期输出；示例只检查值是否在范围内。
 - **SUBSTRING 与字符：**首字符位置为1；起点和长度须为正整数；整个请求区间须在文本内。按 Unicode 码点计数。CHAR 大小写转换若扩展成多个字符会报错，不暗中改为 STRING。
@@ -81,3 +82,34 @@ Programming Lab 的两套伪代码现统一按四空格缩进校验，关键字�
 本编辑器的 IGCSE 和 AS 模式现对全部用户标识符区分大小写，包括变量、常量、参数、过程、函数，以及 AS 的记录类型与字段。`num`、`Num`、`NUM` 可作为三个不同名称；声明、使用和 NEXT 处须保持完全相同的拼写。关键字和内置函数仍须大写，Format 不会替用户重命名标识符。原有源码保持原样，若曾依赖名称不区分大小写，需要手动统一拼写。
 
 光标位于行首缩进中时，Backspace 按四空格缩进级回退。Full screen 在小窗口中仅充满当前窗口；窗口已最大化时保留浏览器全屏。
+
+## AS 函数引用参数扩展（2026-12-07）
+
+AS 模式现允许 `FUNCTION` 声明 `BYREF` 参数，并同时返回计算结果。默认参数和显式 `BYVAL` 仍按值传递；`BYREF` 可绑定可修改的变量、数组元素、记录字段或完整数组／记录，类型和数组上下界必须精确匹配。字面量、常量及计算表达式不能作为引用实参，活动 FOR 计数器仍受写入保护。
+
+这是按课堂演示需求增加的工具扩展。Cambridge 9618 指南第 24 页明确写着 “Parameters should not be passed by reference to a function.”；遵循该指南的考试写法应使用值参数函数，或用 `PROCEDURE` 与 `BYREF` 修改调用方变量。IGCSE 模式仍不提供显式 `BYVAL`／`BYREF` 关键字。
+
+
+## 取字符串左端的字符（2026-12-16）
+
+AS 试卷附页第 2 页列出了 `LEFT(Text, Count)`。IGCSE 模式也提供这一教学扩展。Text 必须是 STRING，Count 必须是 INTEGER，范围为 0 到 `LENGTH(Text)`。结果是 STRING。与 LENGTH 一样，按 Unicode 码点计数。取 0 个字符返回空字符串，负数和超长请求会报错。
+
+`LEFT("Cambridge", 3)` 返回 `"Cam"`。按对应指南作答时，AS 可写 `MID("Cambridge", 1, 3)`，IGCSE 可写 `SUBSTRING("Cambridge", 1, 3)`。这两个函数的第三个参数表示长度。IGCSE 的 SUBSTRING 要求长度为正整数。
+
+## AS 试卷附页函数与题目用法（2026-12-16）
+
+AS 模式补齐了 2024 和 2026 年夏季 9618/21 附页中的函数。下列用法仅适用于 AS 工作区，具体试题以当次附页为准。
+
+| 用途 | AS 调用与结果 | 试题依据 |
+|---|---|---|
+| 字符与字符串赋值 | CHAR 可赋给 STRING。长度为 1 的 STRING 可赋给 CHAR，例如 `Initial ← LEFT(Name, 1)`。空字符串和多个字符不能赋给 CHAR。BYREF 仍要求实参类型精确匹配。 | 2026 夏 9618/23 Q5(b) |
+| 大小写 | `TO_UPPER("Code")` 得 `"CODE"`，`TO_LOWER('Z')` 得 `'z'`。两者均接受 CHAR 或 STRING 并保留类型。 | 2024 夏 9618/21 Q5 |
+| 文本验证与转换 | `IS_NUM("-2.5")` 得 TRUE，`STR_TO_NUM("-2.5")` 得 REAL，`STR_TO_NUM("42")` 得 INTEGER。两函数接受 CHAR 或 STRING。转换前应先验证，直接转换无效文本会报错。本工具接受带正负号的整数和小数，不接受指数写法。 | 2024 冬 9618/21 Q4(c) |
+| 数值转文本 | `NUM_TO_STR(42)` 得 `"42"`，可用 `&` 拼接。 | 2026 夏 9618/21 Q8 |
+| ASCII | `ASC('A')` 得 INTEGER 65，`CHR(65)` 得 CHAR `'A'`。本工具采用 0–127 的 ASCII 范围。 | 2021 冬 9618/22 Q1(c)、2022 夏 9618/21 Q8(a) |
+| 日期 | `SETDATE(Day, Month, Year)` 接受三个整数并返回 DATE。默认格式为 DD/MM/YYYY。`DAY`、`MONTH` 和 `YEAR` 分别从日期提取日、月、年。 | 2024 冬 9618/21 Q6(b) |
+| 当天与星期 | `TODAY()` 返回设备本地日期。`DAYINDEX(DateValue)` 返回 INTEGER，周日为 1，周一为 2，周六为 7。 | 2025 夏 9618/23 Q7 |
+
+AS 模式还提供教学扩展 `ROUND(Number, Places)`，例如 `ROUND(1.005, 2)` 返回 1.01。考试时请以随卷附页和题目要求为准。
+
+另有 `SQRT(Number)`，依据 2023 年夏季 9618/22 第 5 题给出的库函数。本工具接受非负 INTEGER 或 REAL，返回 REAL。此函数单独列出，不计入上述附页的 20 个函数。
